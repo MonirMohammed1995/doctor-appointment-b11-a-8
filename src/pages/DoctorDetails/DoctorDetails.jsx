@@ -42,11 +42,11 @@ const DoctorDetails = () => {
                                   </span> BD-DR-{registration_number}</p>
                     </div>
 
-                    <p className='font-bold text-xl text-gray-900 mt-4'>
+                    <p className='font-semibold text-xl text-gray-900 mt-4'>
                         Availability: {availability_badge.map((day, index) => (
                             <span
                                 key={index}
-                                className="mr-2 px-3 py-1 text-lg rounded-full bg-yellow-100 border border-yellow-500 text-gray-700"
+                                className="mr-2 px-3 text-lg rounded-full bg-yellow-100 border border-yellow-500 text-yellow-500"
                             >
                                 {day}
                             </span>
@@ -74,7 +74,7 @@ const DoctorDetails = () => {
                                 Doctor is Available Today
                             </p>
                         ) : (
-                            <p className=" bg-red-100  rounded-4xl px-2 border text-red-600 text-base font-semibold">
+                            <p className=" bg-red-100  rounded-4xl px-2 border text-red-500 text-base font-semibold">
                                 Doctor is not Available Today 
                             </p>
                         )}

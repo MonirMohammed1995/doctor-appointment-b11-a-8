@@ -13,7 +13,6 @@ const Doctors = ({ data }) => {
 
   return (
     <div className='bg-[#EFEFEF] rounded-lg space-y-4 p-4'>
-      {/* Header */}
       <div className='text-center max-w-11/12 mx-auto'>
         <h1 className='text-3xl font-bold'>Our Best Doctors</h1>
         <p className='text-lg text-gray-700'>
@@ -21,7 +20,6 @@ const Doctors = ({ data }) => {
         </p>
       </div>
 
-      {/* Doctor Cards */}
       <div>
         <Suspense fallback={<span className="loading loading-spinner loading-xl"></span>}>
           <div className='grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 py-6 px-8'>
@@ -30,7 +28,6 @@ const Doctors = ({ data }) => {
             ))}
           </div>
 
-          {/* Toggle Button */}
           {data.length > 6 && (
             <div className='text-center py-5'>
               <button

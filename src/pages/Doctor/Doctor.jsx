@@ -23,7 +23,6 @@ const Doctor = ({ singleDoctorProfile }) => {
 
       <div className="card-body">
         <div className='flex gap-6'>
-            {/* Availability Status Badge */}
         <div className="pb-2">
           <span
             className={`px-3 py-1 text-sm rounded-full ${
@@ -35,8 +34,6 @@ const Doctor = ({ singleDoctorProfile }) => {
             {isAvailable ? 'Available' : 'Not Available'}
           </span>
         </div>
-
-        {/* Optional: Experience Badge */}
         {experience && (
           <div className="pb-2">
             <span className="px-3 py-1 text-sm rounded-full bg-blue-100 border border-blue-800 text-blue-800 font-semibold">
@@ -50,12 +47,10 @@ const Doctor = ({ singleDoctorProfile }) => {
         <h3 className="text-md text-gray-600 font-semibold border-b-2 border-dashed border-gray-400 pb-5">
           {education}
         </h3>
-
-        {/* Registration Number */}
         <p className="flex items-center gap-2 text-gray-600 py-2">
-          <span className="text-xl">
+          <span className="text-xl text-green-600">
             <FaRegistered />
-          </span>{' '}
+          </span>
           BD-DR-{registration_number}
         </p>
 

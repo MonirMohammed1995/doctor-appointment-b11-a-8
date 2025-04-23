@@ -1,7 +1,9 @@
 import React from 'react';
 import { IoWarningOutline } from "react-icons/io5";
 import { FaRegistered } from 'react-icons/fa';
-import { useLoaderData, useParams } from 'react-router';
+import { useLoaderData, useNavigate, useParams } from 'react-router';
+import { getAppointments, saveAppointments } from '../../Utility/localStorage';
+import toast from 'react-hot-toast';
 
 
 const DoctorDetails = () => {
@@ -17,6 +19,23 @@ const DoctorDetails = () => {
 
     const today = new Date().toLocaleDateString('en-US', { weekday: 'long' });
     const isAvailableToday = availability_badge.includes(today);
+
+    const navigate=useNavigate();
+
+    const addAppointments = (appointments) => {
+        const current = getAppointments();
+  const exists = current.find(app => app.id === appointments.id);
+  if(!exists){
+    current.push(appointments);
+    saveAppointments(current);
+  }
+    }
+
+    const handleAppointmentClick = (doctor) => {
+        addAppointments(doctor);
+        toast.success(`Appointment booked with Dr. ${doctor.name}`);
+        navigate('/appointments');
+      };      
 
     return (
         <div className='bg-[#EFEFEF] py-10 rounded-2xl px-5'>
@@ -83,7 +102,7 @@ const DoctorDetails = () => {
                 </div>
                 <div className='w-11/12 mx-auto my-5 space-y-4'>
                 <p className='text-base text-center bg-yellow-100 px-4 rounded-4xl text-yellow-500 flex gap-2 items-center'> <span className='text-lg'><IoWarningOutline /></span> Due to high patient volume, we are currently accepting appointments for today only. We appreciate your understanding and cooperation.</p>
-                <button  className='btn btn-primary text-white w-full rounded-4xl text-lg  text-center'>Book Appointment Now</button>
+                <button onClick={() => handleAppointmentClick(singleDoctorProfile)} className='btn btn-primary text-white w-full rounded-4xl text-lg  text-center'>Book Appointment Now</button>
                 </div>
             </div>
         </div>

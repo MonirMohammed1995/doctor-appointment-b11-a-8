@@ -1,21 +1,22 @@
 
 export const getAppointments = () => {
-    const data = localStorage.getItem('appointments');
-    return data ? JSON.parse(data) : [];
-  };
+  const stored = localStorage.getItem('appointments');
+  return stored ? JSON.parse(stored) : [];
+};
   
-  export const saveAppointments = (appointments) => {
-    localStorage.setItem('appointments', JSON.stringify(appointments));
-  };
+export const saveAppointments = (appointments) => {
+  localStorage.setItem("appointments", JSON.stringify(appointments));
+};
   
-  export const addAppointment = (appointment) => {
+ const addAppointments = (appointments) => {
     const current = getAppointments();
-    current.push(appointment);
+    current.push(appointments);
     saveAppointments(current);
   };
   
-  export const cancelAppointment = (id) => {
+ const cancelAppointments = (id) => {
     const updated = getAppointments().filter(app => app.id !== id);
     saveAppointments(updated);
   };
   
+  export {addAppointments,cancelAppointments};

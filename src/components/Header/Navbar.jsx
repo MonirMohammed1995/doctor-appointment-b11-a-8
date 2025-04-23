@@ -1,7 +1,9 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 
 const Navbar = () => {
+  const location = useLocation(); // 👈 Access current path
+
   const links = (
     <>
       <NavLink 
@@ -10,18 +12,25 @@ const Navbar = () => {
       >
         <li>Home</li>
       </NavLink>
+
       <NavLink 
-        to="/bookings" 
-        className={({ isActive }) => isActive ? "text-blue-600 font-bold" : "text-gray-900"}
+        to="/bookings"
+        className={() =>
+          location.pathname.startsWith('/bookings') || location.pathname.startsWith('/appointments')
+            ? "text-blue-600 font-bold"
+            : "text-gray-900"
+        }
       >
         <li>My Bookings</li>
       </NavLink>
+
       <NavLink 
         to="/blogs" 
         className={({ isActive }) => isActive ? "text-blue-600 font-bold" : "text-gray-900"}
       >
         <li>Blogs</li>
       </NavLink>
+
       <NavLink 
         to="/contact" 
         className={({ isActive }) => isActive ? "text-blue-600 font-bold" : "text-gray-900"}

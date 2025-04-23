@@ -3,6 +3,7 @@ import { IoWarningOutline } from "react-icons/io5";
 import { FaRegistered } from 'react-icons/fa';
 import { useLoaderData, useParams } from 'react-router';
 
+
 const DoctorDetails = () => {
     const { doctorId } = useParams();
     const docID = parseInt(doctorId);
@@ -82,7 +83,7 @@ const DoctorDetails = () => {
                 </div>
                 <div className='w-11/12 mx-auto my-5 space-y-4'>
                 <p className='text-base text-center bg-yellow-100 px-4 rounded-4xl text-yellow-500 flex gap-2 items-center'> <span className='text-lg'><IoWarningOutline /></span> Due to high patient volume, we are currently accepting appointments for today only. We appreciate your understanding and cooperation.</p>
-                <button className='btn btn-primary text-white w-full rounded-4xl text-lg  text-center'>Book Appointment Now</button>
+                <button  className='btn btn-primary text-white w-full rounded-4xl text-lg  text-center'>Book Appointment Now</button>
                 </div>
             </div>
         </div>

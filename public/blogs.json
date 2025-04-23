@@ -1,31 +1,31 @@
 [
     {
       "id": 1,
-      "date": "20-04-25",
+      "date": "20-04-2025",
       "question": "Which one triggers a component re-render: useState or useEffect?",
       "answer": "The `useState` hook triggers a re-render when the state is updated. `useEffect` itself does not trigger a re-render—it runs *after* a render and can cause a re-render **only if** it contains a `useState` update inside it."
     },
     {
       "id": 2,
-      "date": "21-04-25",
+      "date": "21-04-2025",
       "question": "Why do we include state variables inside the useEffect dependency array?",
       "answer": "Including state variables in the `useEffect` dependency array ensures that the effect runs **only when those specific values change**. This helps avoid unnecessary executions and ensures that your effect is synchronized with the current state or props."
     },
     {
       "id": 3,
-      "date": "23-04-25",
+      "date": "23-04-2025",
       "question": "How can an infinite loop be created using useEffect? Give an example.",
       "answer": "An infinite loop can occur if you update a state inside `useEffect` and also include that state in the dependency array. \n\nExample:\n```jsx\nuseEffect(() => {\n  setCount(count + 1);\n}, [count]);\n```\nThis will keep updating `count`, triggering the effect repeatedly."
     },
     {
       "id": 4,
-      "date": "24-04-25",
+      "date": "24-04-2025",
       "question": "Which lifecycle phases of class components does useEffect resemble?",
       "answer": "`useEffect` can mimic multiple lifecycle methods:\n- `componentDidMount` → when you use `useEffect(() => {}, [])`\n- `componentDidUpdate` → when you use `useEffect(() => {}, [dependencies])`\n- `componentWillUnmount` → when you return a cleanup function from `useEffect`"
     },
     {
       "id": 5,
-      "date": "25-04-25",
+      "date": "25-04-2025",
       "question": "How can we use useState and useEffect together to create a custom hook?",
       "answer": "You can combine `useState` and `useEffect` in a custom hook to encapsulate reusable logic. \n\nExample:\n```jsx\nfunction useWindowWidth() {\n  const [width, setWidth] = useState(window.innerWidth);\n\n  useEffect(() => {\n    const handleResize = () => setWidth(window.innerWidth);\n    window.addEventListener(\"resize\", handleResize);\n\n    return () => window.removeEventListener(\"resize\", handleResize);\n  }, []);\n\n  return width;\n}\n```\nThis hook returns the current window width and updates it automatically on resize."
     }

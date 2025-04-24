@@ -27,7 +27,7 @@ const Appointments = () => {
       {
         setTimeout(()=>{
           navigate("/bookings");
-        },2000);
+        },1500);
       }
     } else {
       setAppointments(storedAppointments);

@@ -3,7 +3,7 @@ import Navbar from '../../components/Header/Navbar';
 import { Outlet, useNavigation } from 'react-router-dom';
 import Footer from '../../components/Footer/Footer';
 import Spinner from '../../components/Spinner/Spinner';
-import { Toaster } from 'react-hot-toast'; 
+import { Toaster } from 'react-hot-toast';
 
 const Root = () => {
     const navigation = useNavigation();

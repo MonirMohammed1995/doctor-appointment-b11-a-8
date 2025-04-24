@@ -56,14 +56,32 @@ const Appointments = () => {
     return colors[id % colors.length];
   };
 
+  const ConeBar = (props) => {
+    const { x, y, width, height, fill } = props;
+    const centerX = x + width / 2;
+    const baseY = y + height;
+  
+    const path = `
+      M${x},${baseY}
+      Q${centerX},${y + height * 0.8} ${centerX},${y} 
+      Q${centerX},${y + height * 0.8} ${x + width},${baseY}
+      Z
+    `;
+  
+    return <path d={path} stroke="none" fill={fill} />;
+  };
+  
+  
+
   return (
     <div className="p-6 mx-auto bg-[#EFEFEF]">
       
       {appointments.length > 0 && (
-        <div className="bg-white rounded-xl p-4 shadow mb-6">
-          <h3 className="text-xl font-semibold mb-2 text-center">
+        <div className="bg-white rounded-xl p-4 shadow mb-6 max-w-10/12 mx-auto">
+          <h3 className="text-2xl font-semibold mb-2 text-center">
             Doctor Fee Chart
           </h3>
+          <div className="p-6">
           <ResponsiveContainer width="100%" height={300}>
             <BarChart
               data={appointments}
@@ -75,18 +93,22 @@ const Appointments = () => {
               />
               <YAxis />
               <Tooltip />
-              <Bar dataKey="fee">
+              <Bar dataKey="fee"
+               shape={<ConeBar />}
+
+              >
                 {appointments.map((doctor, index) => (
                   <Cell key={`cell-${index}`} fill={getColorById(doctor.id)} />
                 ))}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+          </div>
         </div>
       )}
 
       {/* Heading */}
-      <h2 className="text-3xl font-bold text-center mb-4">
+      <h2 className="text-3xl font-bold text-center mb-4 mt-4">
         My Today Appointments
       </h2>
       <p className="text-center text-gray-500 mb-6">
@@ -97,7 +119,7 @@ const Appointments = () => {
       {appointments.map((doctor) => (
         <div
           key={doctor.id}
-          className="rounded-xl p-4 mb-4 shadow hover:shadow-md transition bg-white"
+          className="rounded-xl p-4 mb-4 shadow hover:shadow-md transition bg-white max-w-10/12 mx-auto"
         >
           <div className="flex items-center justify-between gap-4 border-b-2 border-dashed border-gray-300 mb-4">
             <div>

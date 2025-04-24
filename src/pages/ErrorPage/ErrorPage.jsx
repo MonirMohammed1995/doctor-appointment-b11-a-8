@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 const ErrorPage = () => {
     return (
+        
         <div className='bg-[#EFEFEF] rounded-2xl p-5 max-h-screen'>
             <div className='p-2 flex justify-center'>
                 <img className='rounded-2xl w-lg' src="https://i.postimg.cc/zfbrZmtm/error.png" alt="Error" />

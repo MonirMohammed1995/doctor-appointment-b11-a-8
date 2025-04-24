@@ -24,25 +24,46 @@ const DoctorDetails = () => {
 
     const addAppointments = (appointments) => {
         const current = getAppointments();
-  const exists = current.find(app => app.id === appointments.id);
-  if(!exists){
-    current.push(appointments);
-    saveAppointments(current);
-  }
-    }
-
-    const handleAppointmentClick = (doctor) => {
+        const todayDate = new Date().toDateString();
+      
+        const today = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+        const isAvailableToday = appointments.availability_badge.includes(today);
+      
+        const exists = current.find(app => 
+          app.id === appointments.id && app.date === todayDate
+        );
+      
         if (!isAvailableToday) {
-          toast.error(`Dr. ${doctor.name} is not available today.`);
-          return;
+          return { status: 'not-available' };
         }
       
-        addAppointments(doctor);
-        toast.success(`Appointment booked with Dr. ${doctor.name}`);
-        navigate('/appointments');
+        if (exists) {
+          return { status: 'already-booked' };
+        }
+      
+        const newAppointment = {
+          ...appointments,
+          date: todayDate
+        };
+      
+        current.push(newAppointment);
+        saveAppointments(current);
+        return { status: 'success' };
       };
-          
-
+      
+      const handleAppointmentClick = (doctor) => {
+        const result = addAppointments(doctor);
+      
+        if (result.status === 'success') {
+          toast.success(`Appointment booked with Dr. ${doctor.name}`);
+          navigate('/appointments');
+        } else if (result.status === 'already-booked') {
+          toast.error(`You've already booked an appointment with Dr. ${doctor.name} today.`);
+        } else if (result.status === 'not-available') {
+          toast.error(`Dr. ${doctor.name} is not available today. Please try another day.`);
+        }
+      };
+      
     return (
         <div className='bg-[#EFEFEF] py-10 rounded-2xl px-5'>
             <div className='bg-white rounded-2xl text-center text-gray-800 py-10'>

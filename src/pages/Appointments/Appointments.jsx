@@ -58,7 +58,7 @@ const Appointments = () => {
 
   return (
     <div className="p-6 mx-auto bg-[#EFEFEF]">
-      {/* Chart Section */}
+      
       {appointments.length > 0 && (
         <div className="bg-white rounded-xl p-4 shadow mb-6">
           <h3 className="text-xl font-semibold mb-2 text-center">
@@ -94,7 +94,6 @@ const Appointments = () => {
         various specialties — all at your convenience.
       </p>
 
-      {/* Appointment Cards */}
       {appointments.map((doctor) => (
         <div
           key={doctor.id}

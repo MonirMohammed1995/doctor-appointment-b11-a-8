@@ -32,10 +32,16 @@ const DoctorDetails = () => {
     }
 
     const handleAppointmentClick = (doctor) => {
+        if (!isAvailableToday) {
+          toast.error(`Dr. ${doctor.name} is not available today.`);
+          return;
+        }
+      
         addAppointments(doctor);
         toast.success(`Appointment booked with Dr. ${doctor.name}`);
         navigate('/appointments');
-      };      
+      };
+          
 
     return (
         <div className='bg-[#EFEFEF] py-10 rounded-2xl px-5'>

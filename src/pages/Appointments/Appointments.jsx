@@ -24,7 +24,11 @@ const Appointments = () => {
     const storedAppointments = getAppointments();
     if (!storedAppointments || storedAppointments.length === 0) {
       toast.error("No appointments found. Redirecting to booking page...");
-      navigate("/bookings");
+      {
+        setTimeout(()=>{
+          navigate("/bookings");
+        },2000);
+      }
     } else {
       setAppointments(storedAppointments);
     }
@@ -37,11 +41,12 @@ const Appointments = () => {
     toast.error("Appointment has been canceled");
 
     if (updated.length === 0) {
-      navigate("/bookings");
+      setTimeout(()=>{
+        navigate("/bookings");
+      },1500);
     }
   };
 
-  // 🎨 Dynamic color based on doctor ID
   const getColorById = (id) => {
     const colors = [
       "#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0",
@@ -65,7 +70,9 @@ const Appointments = () => {
               margin={{ top: 20, right: 30, left: 0, bottom: 5 }}
             >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
+              <XAxis dataKey="name"
+              tickFormatter={(name) => `Dr. ${name}`}
+              />
               <YAxis />
               <Tooltip />
               <Bar dataKey="fee">

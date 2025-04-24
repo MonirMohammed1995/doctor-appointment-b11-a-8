@@ -2,32 +2,32 @@
     {
       "id": 1,
       "date": "20-04-2025",
-      "question": "Which one triggers a component re-render: useState or useEffect?",
-      "answer": "The `useState` hook triggers a re-render when the state is updated. `useEffect` itself does not trigger a re-render—it runs *after* a render and can cause a re-render **only if** it contains a `useState` update inside it."
+      "question": "What is useState and how does it work in React?",
+      "answer": "The useState hook in React allows functional components to manage state. It accepts an initial state value as an argument and returns an array containing two elements: the current state and a function to update it. When the update function is called, React re-renders the component with the new state value, enabling dynamic UI updates based on user interactions or data changes. This hook provides a straightforward way to handle state within functional components, replacing the need for class-based components in many cases."
     },
     {
       "id": 2,
       "date": "21-04-2025",
-      "question": "Why do we include state variables inside the useEffect dependency array?",
-      "answer": "Including state variables in the `useEffect` dependency array ensures that the effect runs **only when those specific values change**. This helps avoid unnecessary executions and ensures that your effect is synchronized with the current state or props."
+      "question": "What is the purpose of useEffect in React?",
+      "answer": "useEffect is a React Hook that manages side effects in functional components. Side effects can include data fetching, DOM manipulation, or setting up subscriptions. It essentially combines the functionality of componentDidMount, componentDidUpdate, and componentWillUnmount lifecycle methods from class components. By default, useEffect runs after every render, but it can be controlled to run only when specific values have changed by providing a dependency array as the second argument. It can also return a cleanup function, which executes when the component unmounts or before the effect runs again, preventing memory leaks and unexpected behaviors."
     },
     {
       "id": 3,
       "date": "23-04-2025",
-      "question": "How can an infinite loop be created using useEffect? Give an example.",
-      "answer": "An infinite loop can occur if you update a state inside `useEffect` and also include that state in the dependency array. \n\nExample:\n```jsx\nuseEffect(() => {\n  setCount(count + 1);\n}, [count]);\n```\nThis will keep updating `count`, triggering the effect repeatedly."
+      "question": "What is a custom hook in React and when should you use one?",
+      "answer": "A custom hook in React is a function that begins with `use` and can call other React hooks like useState and useEffect. It's a mechanism to extract component logic into reusable pieces. Custom hooks are useful when multiple components need to share the same stateful logic. Instead of repeating the logic in each component, it can be encapsulated within a custom hook and then shared across them. This promotes cleaner, more maintainable code and reduces redundancy. They are particularly beneficial for handling tasks like data fetching, form management, or managing subscriptions."
     },
     {
       "id": 4,
       "date": "24-04-2025",
-      "question": "Which lifecycle phases of class components does useEffect resemble?",
-      "answer": "`useEffect` can mimic multiple lifecycle methods:\n- `componentDidMount` → when you use `useEffect(() => {}, [])`\n- `componentDidUpdate` → when you use `useEffect(() => {}, [dependencies])`\n- `componentWillUnmount` → when you return a cleanup function from `useEffect`"
+      "question": "Difference between controlled and uncontrolled components? Which one is better?",
+      "answer": "In React, controlled components manage their form data using React's state, while uncontrolled components manage their data using the DOM itself. Controlled components are generally preferred for their predictability and ease of handling complex form logic and validation. However, uncontrolled components can be simpler and faster for basic forms where direct DOM access is needed, such as in document editors. "
     },
     {
       "id": 5,
       "date": "25-04-2025",
-      "question": "How can we use useState and useEffect together to create a custom hook?",
-      "answer": "You can combine `useState` and `useEffect` in a custom hook to encapsulate reusable logic. \n\nExample:\n```jsx\nfunction useWindowWidth() {\n  const [width, setWidth] = useState(window.innerWidth);\n\n  useEffect(() => {\n    const handleResize = () => setWidth(window.innerWidth);\n    window.addEventListener(\"resize\", handleResize);\n\n    return () => window.removeEventListener(\"resize\", handleResize);\n  }, []);\n\n  return width;\n}\n```\nThis hook returns the current window width and updates it automatically on resize."
+      "question": "Tell us something about useFormStatus() (explore and explain)",
+      "answer": "To use our form action on the client we need to import that action function from formPostAction. ts and send it to the useFormState function from react-dom , like so: `use client``; import { useFormState } from `react-dom`; import { onFormPostAction } from `./formPostAction.`"
     }
   ]
   
